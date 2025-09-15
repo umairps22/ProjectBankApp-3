@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bank App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin: 40px;
+        }
+
+        .box {
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #333;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            width: 120px;
+            background: black;
+            color: white;
+            border: none;
+        }
+
+        #msg {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h3>Bank App </h3>
+        <h4>Enter the Transaction Amount</h4>
+        <input type="number" id="amt" placeholder="Enter amount"><br>
+        <button onclick="credit()">Credit</button>
+        <button onclick="debit()">Debit</button>
+        <div id="bal">Your Account Balance is Rs. 0</div>
+        <div id="msg"></div>
+    </div>
+
+    <script>
+        let bal = 0;
+        function show(m) { document.getElementById("msg").innerText = m; }
+        function credit() {
+            let v = parseInt(document.getElementById("amt").value);
+            if (!v || v <= 0) { show("Please enter the amount"); return; }
+            bal += v; document.getElementById("bal").innerText = "Your Account Balance is Rs. " + bal; show("");
+        }
+        function debit() {
+            let v = parseInt(document.getElementById("amt").value);
+            if (!v || v <= 0) { show("Please enter the amount"); return; }
+            bal -= v; document.getElementById("bal").innerText = "Your Account Balance is Rs:67 " + bal; show("");
+        }
+    </script>
+</body>
+
+</html>

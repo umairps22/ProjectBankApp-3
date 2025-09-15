@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bank App with Validation</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #333;
+            border-radius: 6px;
+            background: #f9f9f9;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 48%;
+            padding: 10px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #balance {
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Bank App - Enter Transaction Amount</h2>
+
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <div class="row">
+            <button onclick="credit()">Credit</button>
+            <button onclick="debit()">Debit</button>
+        </div>
+
+        <div id="balance">Your Amount Balance is Rs 0</div>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        let balance = 0;
+        let balance_el = document.getElementById("balance");
+        let msg_el = document.getElementById("message");
+        let amount_el = document.getElementById("amount");
+
+        function showMessage(text) {
+            msg_el.innerText = text;
+        }
+
+        function credit() {
+            let val = parseInt(amount_el.value);
+
+            if (isNaN(val) || val <= 0) {
+                showMessage("Please enter amount greater than 0");
+                return;
+            }
+            balance += val;
+            balance_el.innerText = "Your Amount Balance is Rs " + balance;
+            showMessage(""); // clear message
+            amount_el.value = "";
+        }
+
+        function debit() {
+            let val = parseInt(amount_el.value);
+
+            if (isNaN(val) || val <= 0) {
+                showMessage("Please enter amount greater than 0");
+                return;
+            }
+            balance -= val;
+            balance_el.innerText = "Your Amount Balance is Rs " + balance;
+            showMessage(""); // clear message
+            amount_el.value = "";
+        }
+    </script>
+
+</body>
+
+</html>
+
+        
